@@ -307,6 +307,30 @@ xx +   facet_grid(. ~ trophic, scales="free_x", space="free_x")
 
 ```
 
+# matK intron plots in R
+
+```{r}
+
+library(ggplot2)
+library(data.table)
+
+# Read in data
+matk <- read.csv("matK_intron_retention.csv",header=T)
+
+# convert wide to long format
+long <- melt(matk, id.vars = "Species", variable.name = "group_II_intron")
+
+# Lock in y axis order
+long$Species <- factor(long$Species)
+
+# plot with geom_tile, with grid, 
+ggplot(long, aes(x = group_II_intron, y = fct_inorder(Species), fill = value)) +
+    geom_tile(color="black") + 
+	scale_fill_viridis(discrete = TRUE) + 
+	theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+
+```
+
 
 
 
